@@ -4,81 +4,113 @@
 
 ---
 
-## Executive Summary
+## Hero
 
-**Ecoglow** is a web-based sustainability platform that addresses a critical environmental and consumer problem: **40% of global food waste ends up in landfills**, generating 8-10% of global methane emissions. 
+**Ecoglow** is a web-based sustainability platform that helps users turn organic waste into value by providing AI-powered recommendations for home composting and DIY natural skincare formulations.
 
-Our solution provides users with **AI-powered waste analysis** to discover high-impact, economically viable reuse pathways for organic waste—specifically **home composting** and **DIY natural skincare**. Through computer vision and LLM-driven personalization, we eliminate guesswork and empower households to reduce waste by up to **30%** while creating value.
-
-**Live at:** [eco-glow.in](https://www.eco-glow.in)
-
----
-
-## The Problem
-
-- **~931 million tons** of organic waste generated annually (FAO 2020)
-- **Landfill disposal** produces methane—a GHG **25x more potent** than CO₂
-- **Consumer knowledge gap:** Most people don't know how to repurpose organic waste sustainably
-- **Market barrier:** Existing solutions are fragmented (compost guides, skincare blogs) and not integrated
+- Live: [eco-glow.in](https://www.eco-glow.in)
+- Status: MVP • Actively Developed • Seeking Beta Users
+- Last Updated: July 18, 2026
 
 ---
 
-## The Solution
+## Business Problem
 
-### Core Features
-
-#### 1. **Intelligent Waste Scanner**
-- **Text Input:** Name your organic waste (e.g., "banana peels") 
-- **Image Upload:** AI vision detects food items automatically via Google Cloud Vision API
-- **Powered by:** Groq LLaMA 3 (8B) for fast, cost-efficient inference
-
-#### 2. **Dual-Value Recommendations Engine**
-For each waste item, Ecoglow generates:
-- **Composting Guide:** Nutrients, decomposition rate, preparation, pest risks, best practices
-- **Skincare Formulations:** DIY recipes, application methods, skin type suitability, safety warnings
-
-#### 3. **User Authentication & Personalization**
-- Firebase-based login (email/password)
-- Role-based access to advanced features (future: premium tier)
-- Community engagement tracking (planned)
-
-#### 4. **Responsive Web Application**
-- **Mobile-first design** (Tailwind CSS)
-- **Zero JavaScript bloat:** ~80KB total assets
-- **Accessibility-ready:** WCAG 2.1 compliance path
+- Approximately **931 million tons** of organic waste generated annually (FAO 2020).
+- A large share of food waste ends up in landfills, where methane emissions are **~25x** more potent than CO₂.
+- Consumers often lack actionable knowledge to repurpose organic waste sustainably.
+- Existing solutions are fragmented (compost guides, skincare blogs) and do not integrate reuse pathways into a single consumer experience.
 
 ---
 
-## Business Model & Revenue Streams
+## Project Objective
 
-### Current Stage
-- **MVP** (Minimum Viable Product)
-- **Free-to-use** platform with optional premium tier (future)
-
-### Monetization Opportunities (Phase 2-3)
-
-| Channel | Value Prop | Target |
-|---------|-----------|--------|
-| **Premium Tier** | Offline guides, advanced formulations, zero-waste tips | Eco-conscious households |
-| **B2B Partnerships** | White-label API for waste management companies | Municipal, corporate sustainability teams |
-| **Affiliate Partnerships** | Composting equipment, skincare product recommendations | Amazon, specialty retailers |
-| **Data Insights** | Anonymized trends on waste reduction patterns | Environmental NGOs, policy makers |
+Provide a lightweight, accessible web application that empowers households to:
+- Identify organic waste items via text or image,
+- Get immediate, practical composting guidance,
+- Discover safe, evidence-backed DIY skincare formulations that reuse food waste,
+- Track engagement and reduce household organic waste to measurable impact.
 
 ---
 
-## Product Architecture
+## Solution Overview
 
-### Technology Stack
+Ecoglow combines AI vision with a text-generation recommendations engine to analyze user-provided inputs (text or image) and generate two clear outcomes per item:
+1. Composting guidance (preparation, decomposition, nutrient info, pest risks)
+2. Skincare formulations (recipes, application, skin type notes, safety warnings)
 
-| Layer | Tech | Why |
-|-------|------|-----|
-| **Frontend** | HTML5, Tailwind CSS, GSAP animations, Vanilla JS | Lightweight, zero dependencies, fast load |
-| **Backend** | Node.js + Express 5.x | Simple, scalable, rapid API development |
-| **AI/ML** | Google Cloud Vision (object detection), Groq LLaMA 3 (text generation) | Low latency, high accuracy, cost-effective |
-| **Auth** | Firebase Authentication | Secure, passwordless-ready, enterprise-grade |
-| **Hosting** | (Ready for: Vercel, Railway, AWS) | CI/CD-native |
+The product is lightweight, mobile-first, and designed to minimize frontend bloat while remaining accessible and performant.
 
-### Directory Structure
+---
+
+## Key Features
+
+- Intelligent Waste Scanner
+  - Text input (e.g., "banana peels")
+  - Image upload with object detection (Google Cloud Vision)
+  - Fast inference using Groq LLaMA 3 (8B)
+
+- Dual-Value Recommendations Engine
+  - Composting guide per item
+  - Skincare formulation per item with safety guidance
+
+- User Authentication & Personalization
+  - Firebase Authentication (email/password)
+  - Role-based access for advanced features (future)
+
+- Responsive, Accessible Frontend
+  - Mobile-first Tailwind CSS design
+  - Minimal JS footprint (~80KB assets)
+  - WCAG 2.1 accessibility path
+
+---
+
+## Business Impact & KPIs
+
+Product Health
+
+- Time to recommendation: < 3 sec (backend latency monitoring)
+- Vision accuracy: > 85% (A/B test + user feedback)
+- Mobile conversion: > 40% (GA4 funnel)
+- Auth drop-off: < 15% (Firebase funnel)
+
+Impact Metrics (2026 Targets)
+
+- Waste diverted: 50,000+ kg/year
+- Active monthly users: 10,000+
+- Carbon offset: 100,000+ kg CO₂e
+
+Monetization Opportunities (Phase 2-3)
+
+- Premium tier (offline guides, advanced formulations)
+- B2B white-label API for waste management
+- Affiliate partnerships (composting equipment, skincare supplies)
+- Anonymized data insights for NGOs & policy makers
+
+---
+
+## Dashboard / Screenshots
+
+Add screenshots and sample dashboard images to the `assets/` directory or link to hosted images.
+
+Suggested placeholders:
+
+- assets/screenshots/dashboard.png
+- assets/screenshots/scan-results.png
+
+Include short captions under each image showing the KPI or feature being demonstrated.
+
+---
+
+## Tech Stack
+
+- Frontend: HTML5, Tailwind CSS, GSAP animations, Vanilla JS
+- Backend: Node.js + Express 5.x
+- AI/ML: Google Cloud Vision (image detection), Groq LLaMA 3 (text generation)
+- Auth: Firebase Authentication
+- Hosting: Vercel / Railway / AWS (CI/CD-ready)
+
+### Directory Structure (high-level)
 
 ```
 ecoglow/
@@ -92,7 +124,9 @@ ecoglow/
 └── package.json           # Dependencies
 ```
 
-### Data Flow
+---
+
+## System Workflow
 
 ```
 User Input (text / image)
@@ -108,14 +142,14 @@ Composting tips + Skincare formulations
 
 ---
 
-## Getting Started (Development)
+## Installation
 
-### Prerequisites
-- **Node.js** 14+, npm 6+
-- **GROQ API Key** ([Get one](https://console.groq.com/keys))
-- **Google Cloud Service Account** JSON (for Vision API)
+Prerequisites:
+- Node.js 14+, npm 6+
+- GROQ API Key
+- Google Cloud Service Account JSON for Vision API
 
-### Quick Start
+Quick start:
 
 ```bash
 # 1. Clone and install
@@ -139,113 +173,53 @@ node server.js
 npx http-server
 ```
 
-**Frontend ready at:** `http://localhost:5500` (or your configured port)
-
-### Testing Flows
-
-1. **Text Scan:** Enter "apple peel" → See composting + skincare tips
-2. **Image Scan:** Upload food photo → AI detects item → Get recommendations
-3. **Auth:** Create account, logout → Verify login redirect to scan page
+Frontend ready at `http://localhost:5500` (or your configured port).
 
 ---
 
-## Key Performance Indicators (KPIs)
+## Usage
 
-### Product Health
+Testing flows:
 
-| Metric | Target | Method |
-|--------|--------|--------|
-| **Time to Recommendation** | < 3 sec | Backend latency monitoring |
-| **Vision Accuracy** | > 85% | A/B test user feedback |
-| **Mobile Conversion** | > 40% | GA4 funnel tracking |
-| **Auth Drop-off** | < 15% | Firebase funnel |
+1. Text Scan: Enter "apple peel" → view composting + skincare tips
+2. Image Scan: Upload a food photo → AI detects item → get recommendations
+3. Auth: Create account, logout → verify login redirect to scan page
 
-### Impact Metrics
-
-| Goal | Unit | 2026 Target |
-|------|------|-------------|
-| **Waste Diverted** | kg/year | 50,000+ |
-| **Users** | Active monthly | 10,000+ |
-| **Carbon Offset** | kg CO₂e | 100,000+ |
+Add examples and sample payloads for API endpoints under `docs/` or `API.md` for developer reference.
 
 ---
 
-## Roadmap
+## Project Outcomes
 
-### Phase 1 (Now) — MVP ✓
-- [x] Waste scanner (text + image)
-- [x] Composting + skincare recommendations
-- [x] User authentication
-- [x] Responsive design
+Current Stage: MVP
 
-### Phase 2 (Q3 2026) — Engagement
-- [ ] Community leaderboard (waste reduction rankings)
-- [ ] User-generated recipe sharing
-- [ ] Email digest (weekly waste tips)
-- [ ] Analytics dashboard
+Completed:
+- Waste scanner (text + image)
+- Composting + skincare recommendations
+- User authentication
+- Responsive design
 
-### Phase 3 (Q4 2026) — Monetization
-- [ ] Premium tier (advanced formulations, offline guide)
-- [ ] B2B API for municipal waste management
-- [ ] Mobile app (React Native)
-
-### Phase 4 (2027) — Scale
-- [ ] Multi-language support
-- [ ] Sustainability certification (carbon credits)
-- [ ] Real-time waste tracking device integration
+Planned deliverables and milestone targets are tracked in the roadmap (see below).
 
 ---
 
-## Competitive Positioning
+## Future Enhancements
 
-| Competitor | Strengths | Gap | Ecoglow Edge |
-|---|---|---|---|
-| **LUSH (skincare brand)** | Brand trust | Doesn't teach DIY | Empowers home formulation |
-| **TerraCycle (recycling)** | Scale, logistics | No consumer engagement | Hyper-personal, home-focused |
-| **Olio (food sharing)** | Community | Doesn't address waste prep | Waste valorization first |
+Phase 2 (Q3 2026) — Engagement
+- Community leaderboard (waste reduction rankings)
+- User-generated recipe sharing
+- Email digest (weekly waste tips)
+- Analytics dashboard
 
----
+Phase 3 (Q4 2026) — Monetization
+- Premium tier
+- B2B API for municipal waste management
+- Mobile app (React Native)
 
-## Success Metrics & Milestones
-
-- **Launch:** Oct 2025 ✓
-- **100 Users:** Jan 2026 (target: Q1)
-- **1,000 Users:** Q3 2026
-- **First Paying User:** Q4 2026
-- **Revenue:** $5K MRR by Q2 2027
-
----
-
-## Team & Collaboration
-
-**Built by:** [revan5x](https://github.com/revan5x)  
-**Open to:** Contributions, partnerships, beta feedback
-
-### How to Contribute
-- Report bugs or feature ideas as [GitHub Issues](https://github.com/revan5x/ecoglow/issues)
-- Submit PRs for feature branches
-- Join our [community discussions](https://github.com/revan5x/ecoglow/discussions)
-
----
-
-## Security & Compliance
-
-⚠️ **Credentials Management:**
-- `.env` and `final.json` excluded from version control via `.gitignore`
-- Never commit API keys or service account files
-
-📋 **Roadmap:**
-- [ ] GDPR compliance review
-- [ ] Privacy policy publication
-- [ ] Security audit (2026 Q2)
-
----
-
-## Support & Contact
-
-- **Issues & Bug Reports:** [GitHub Issues](https://github.com/revan5x/ecoglow/issues)
-- **General Feedback:** Contact form on [eco-glow.in](https://www.eco-glow.in)
-- **Email:** (Add in next release)
+Phase 4 (2027)
+- Multi-language support
+- Sustainability certification (carbon credits)
+- Real-time waste tracking device integration
 
 ---
 
@@ -255,6 +229,8 @@ ISC (see `package.json`)
 
 ---
 
-**Last Updated:** July 18, 2026  
-**Status:** MVP • Actively Developed • Seeking Beta Users  
-**Website:** [eco-glow.in](https://www.eco-glow.in)
+**Built by:** [revan5x](https://github.com/revan5x)
+
+**Support & Contact:**
+- Issues & Bug Reports: https://github.com/revan5x/ecoglow/issues
+- General Feedback: Contact form on https://www.eco-glow.in
