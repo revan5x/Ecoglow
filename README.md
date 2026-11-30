@@ -189,14 +189,6 @@ Open the frontend using Live Server or any static server.
 
 ## 📈 Project Outcomes
 
-### Current Status
-
-- ✅ AI-powered waste scanner
-- ✅ Composting recommendation engine
-- ✅ DIY skincare recommendation engine
-- ✅ Firebase Authentication
-- ✅ Responsive web interface
-
 The project currently serves as a functional MVP demonstrating how AI can support sustainable waste management through practical consumer recommendations.
 
 ## 🚀 Future Enhancements
